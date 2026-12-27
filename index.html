@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>кое-что важное ♥</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:white;
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+}
+#intro{width:100%;max-width:500px;font-family:monospace}
+.system{color:#d99aa9;font-size:12px;line-height:2}
+.green{color:#83e69c}
+.prompt{font:italic 17px Georgia;margin:25px 0}
+button{
+ background:#b9003b;color:white;border:0;
+ padding:17px;width:100%;font-weight:bold;
+ letter-spacing:2px;cursor:pointer;
+}
+.hint{color:#aaa;text-align:center;font:italic 12px Georgia;margin-top:15px}
+#result{display:none;text-align:center;width:100%;max-width:600px}
+#heart{
+ position:relative;width:min(90vw,500px);
+ height:min(75vh,570px);margin:auto;
+}
+.word{
+ position:absolute;transform:translate(-50%,-50%);
+ white-space:nowrap;font-size:clamp(7px,1.8vw,12px);
+ color:#e94a68;text-shadow:0 0 7px #a00024;
+ opacity:0;animation:show .5s forwards;
+}
+.word:nth-child(3n){color:#fff0f2}
+@keyframes show{to{opacity:1}}
+h2{font:italic 22px Georgia;color:#e8a0b0}
+</style>
+</head>
+<body>
+
+<div id="intro">
+ <div class="system">
+ [system] Initializing heart.PROTOCOL_v2.0...<br>
+ <span class="green">[status] READY</span>
+ </div>
+ <div class="prompt">
+ › Секретное сообщение для тебя, открой его
+ </div>
+ <button onclick="openHeart()">
+ ♥ СЕКРЕТНОЕ СООБЩЕНИЕ
+ </button>
+ <div class="hint">(это просто нам двоим вместе)</div>
+</div>
+
+<div id="result">
+ <h2>for you ♥</h2>
+ <div id="heart"></div>
+</div>
+
+<script>
+const phrases=[
+"I love you","Je t’aime","Te amo","Ti amo",
+"Ich liebe dich","Я тебя люблю","愛してる",
+"사랑해","Eu te amo","Seni seviyorum",
+"Te quiero","Mahal kita","Kocham cię",
+"Ik hou van jou","Jeg elsker dig",
+"Jag älskar dig","Σ’ αγαπώ",
+"Обичам те","Volim te","T’estimo"
+];
+
+function openHeart(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ const heart=document.getElementById("heart");
+ const points=[];
+
+ for(let y=-1.1;y<=1.1;y+=0.09){
+  for(let x=-1.15;x<=1.15;x+=0.075){
+   let a=x*x+y*y-1;
+   if(a*a*a-x*x*y*y*y<=0)points.push([x,y]);
+  }
+ }
+
+ points.forEach(([x,y],i)=>{
+  let el=document.createElement("span");
+  el.className="word";
+  el.textContent=phrases[i%phrases.length];
+  el.style.left=(50+x*37)+"%";
+  el.style.top=(50-y*39)+"%";
+  el.style.animationDelay=(i*15)+"ms";
+  heart.appendChild(el);
+ });
+}
+</script>
+</body>
+</html>
